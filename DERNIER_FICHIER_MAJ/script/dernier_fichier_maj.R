@@ -14,14 +14,11 @@ list_dossier <- list.files(path = lecteur,
                            recursive = TRUE) %>%
                            # Récupérer la date de modification
                            file.info() %>%
-                           select(mtime)
-
-# Mettre en forme la liste des fichiers
-list_dossier <- list_dossier %>%
+                           select(mtime) %>%
                 # Ajouter le chemin, le nom du fichier et la date de modification formatée
-                mutate(Chemin = dirname(row.names(list_dossier)),
-                       Fichier = basename(row.names(list_dossier)),
-                       Modif_F = as_date(list_dossier$mtime)) %>%
+                mutate(Chemin = dirname(row.names(.)),
+                       Fichier = basename(row.names(.)),
+                       Modif_F = as_date(.$mtime)) %>%
                 select(-mtime) %>%
                 # Regrouper les données par chemin
                 group_by(Chemin) %>%
