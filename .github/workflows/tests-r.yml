@@ -46,11 +46,11 @@ jobs:
       - name: Installer et vérifier les dépendances R
         run: |
           files <- list.files(".", pattern = "\\.R$", recursive = TRUE, full.names = TRUE, all.files = TRUE)
-          texts <- vapply(files, function(f) paste(readLines(f, warn = FALSE), collapse = "\\n"), character(1))
+          texts <- vapply(files, function(f) paste(readLines(f, warn = FALSE), collapse = "\n"), character(1))
           extract_packages <- function(pattern) {
             found <- unlist(lapply(texts, function(txt) {
               hits <- regmatches(txt, gregexpr(pattern, txt, perl = TRUE))[[1]]
-              if (length(hits)) sub(pattern, "\\\\1", hits, perl = TRUE) else character()
+              if (length(hits)) sub(pattern, "\\1", hits, perl = TRUE) else character()
             }), use.names = FALSE)
             found[nzchar(found)]
           }
